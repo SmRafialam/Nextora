@@ -233,7 +233,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, products: { key: M
     const portrait = aspect < 1;
     camera.fov = portrait ? 40 : 30;
     camRow.pos.set(0, portrait ? 1.25 : 1.1, portrait ? 9 : 7.4);
-    camRow.look.set(0, portrait ? 0.35 : 0.6, 0);
+    camRow.look.set(0, portrait ? 0.95 : 1.32, 0); // row sits low, leaving room for the headline
     camProd.pos.set(portrait ? 0.95 : 0.35, portrait ? 1.6 : 1.3, portrait ? 5.4 : 4.3);
     camProd.look.set(portrait ? 0.95 : 0.55, portrait ? 0.95 : 0.9, -1.2);
     camera.aspect = aspect;

@@ -200,9 +200,18 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
   return (
     <section ref={stageRef} className={`nx-glow ${gloock.variable}${open ? " is-open" : ""}`} aria-label="Featured smart home and decor" aria-roledescription="carousel" tabIndex={0}>
       <canvas ref={canvasRef} className="nx-glow-canvas" aria-hidden="true" style={{ opacity: mode === "ready" ? 1 : 0 }} />
+      <div className="nx-glow-atmos" aria-hidden="true" />
 
       <div ref={chromeRef} className="nx-glow-chrome" style={{ opacity: 0 }}>
-        <h2 className="nx-glow-word"><span className="sq">A calmer, smarter home.</span></h2>
+        <div className="nx-glow-intro">
+          <p className="nx-glow-eyebrow">Smart home · Lighting · Decor</p>
+          <h2 className="nx-glow-word">A calmer,<br /><em>smarter</em> home.</h2>
+          <p className="nx-glow-lede">Lights that find you, devices that listen and pieces made to last — chosen to make every room feel like yours.</p>
+          <div className="nx-glow-cta">
+            <Link href="/shop/smart-home" className="nx-glow-btn">Shop smart home</Link>
+            <Link href="/shop" className="nx-glow-btn ghost">Explore everything</Link>
+          </div>
+        </div>
         <nav className="nx-glow-panel" aria-label="Shop smart home">
           <Link href="/search" className="nx-glow-search">Search<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg></Link>
           <ul>{NAV.map((n) => <li key={n.href}><Link href={n.href}><span className="sq">{n.label}</span></Link></li>)}</ul>
@@ -212,7 +221,7 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
 
       {mode === "fallback" && (
         <div className="nx-glow-fallback">
-          <h2 className="nx-glow-word"><span className="sq">A calmer, smarter home.</span></h2>
+          <h2 className="nx-glow-word">A calmer, <em>smarter</em> home.</h2>
           <ul>{products.map((x) => <li key={x.id}><Link href={`/product/${x.slug}`}>{x.name} · {formatBDT(x.price)}</Link></li>)}</ul>
         </div>
       )}
