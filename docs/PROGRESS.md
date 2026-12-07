@@ -109,6 +109,11 @@ Cash on Delivery will be fully working. SSLCommerz, bKash and Nagad are ⛔ unti
 - To re-render after changing a model or adding a product: run `npm run dev`, then `node scripts/render-products.mjs` (or `node scripts/render-products.mjs <productId>`). `/studio` exists only in development.
 - These are CG renders, not photographs: replace with real product photos before launch where possible.
 
+## Real product photography (placeholders)
+- ✅ Every product now shows a real, styled photo from Unsplash (free for commercial use under the Unsplash License), chosen for a warm, calm, natural-light look: shop and category grids, product pages, bag, checkout, wishlist, orders, category tiles (with a soft gradient for readable labels), collections and homepage sections. Photos fill their frames edge to edge and are resized by Next.js (AVIF/WebP).
+- ⚠️ They show similar pieces, **not your actual products**: replace them with real photos of your own products before selling. Mapping: `PHOTOS` in `src/lib/catalog.ts`; sources: `docs/photo-credits.md`. One photo per product (colour swatches don't change the photo).
+- The 3D renders stay as a fallback for any product without a photo; the homepage 3D gallery is unchanged.
+
 ## How to run
 ```
 npm install

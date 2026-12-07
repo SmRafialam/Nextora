@@ -5,11 +5,13 @@ import type { ArtKind } from "@/lib/catalog";
  * Product picture. With `img` it shows the rendered product image (public/renders, made by
  * scripts/render-products.mjs from the 3D models); otherwise the line-drawn study from the design.
  */
-export function ProductArt({ kind, fill, img, sizes, priority }: { kind: ArtKind; fill: string; img?: string; sizes?: string; priority?: boolean }) {
+export function ProductArt({ kind, fill, img, sizes, priority, zoom }: { kind: ArtKind; fill: string; img?: string; sizes?: string; priority?: boolean; zoom?: number }) {
   if (img) {
+    // Photos fill their frame (the `.nx-photo` CSS rule drops the frame's inset); renders sit inside it.
+    const photo = img.startsWith("https://");
     return (
-      <span style={{ position: "relative", display: "block", width: "100%", height: "100%" }}>
-        <Image src={img} alt="" fill sizes={sizes ?? "(max-width: 760px) 60vw, 28vw"} priority={priority} style={{ objectFit: "contain" }} />
+      <span className={photo ? "nx-photo" : undefined} style={{ position: "relative", display: "block", width: "100%", height: "100%", overflow: "hidden", transform: zoom ? `scale(${zoom})` : undefined, transformOrigin: "50% 45%" }}>
+        <Image src={img} alt="" fill sizes={sizes ?? "(max-width: 760px) 60vw, 28vw"} priority={priority} style={{ objectFit: photo ? "cover" : "contain" }} />
       </span>
     );
   }

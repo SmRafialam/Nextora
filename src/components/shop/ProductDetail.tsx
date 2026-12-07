@@ -5,7 +5,7 @@ import { formatBDT } from "@/lib/format";
 import { useShop } from "@/store/shop";
 import { useMounted } from "@/lib/useMounted";
 import { ProductArt } from "@/components/ProductArt";
-import { productImg } from "@/lib/catalog";
+import { isPhoto, productImg } from "@/lib/catalog";
 import { IconHeart } from "@/components/icons";
 import { Swatches } from "./ProductCard";
 
@@ -26,7 +26,10 @@ export function ProductDetail({ p }: { p: Product }) {
   const { add, say, toggleWish } = useShop();
   const wished = useShop((s) => mounted && !!s.wish[p.id]);
   const color = p.colors[ci] ?? p.colors[0];
-  const v = VIEWS[view];
+  // With a real photo, the drawn "in the room" scene adds nothing, so only front, detail and material show.
+  const photo = isPhoto(productImg(p.id));
+  const views = photo ? VIEWS.filter((x) => !x.room) : VIEWS;
+  const v = views[Math.min(view, views.length - 1)];
   const heavy = p.price >= 20000;
   const delivery = dhaka
     ? heavy ? "White-glove delivery and placement in 5–7 days · free" : "Delivered in 2–3 days · free over ৳ 15,000"
@@ -44,9 +47,9 @@ export function ProductDetail({ p }: { p: Product }) {
     <section className="nx-wrap nx-pdp" style={{ paddingTop: 28, paddingBottom: 96 }}>
       <div className="nx-pdp-gallery">
         <div role="group" aria-label="Product views" className="nx-thumbs">
-          {VIEWS.map((x, i) => (
+          {views.map((x, i) => (
             <button key={x.label} className="nx-thumb" aria-label={`Show ${x.label.toLowerCase()} view`} aria-pressed={i === view} onClick={() => setView(i)} style={{ background: x.room || x.texture ? "#E9DFD0" : p.bg }}>
-              {x.texture ? <span style={{ position: "absolute", inset: 0, background: color.hex }} /> : <span style={{ position: "absolute", inset: x.thumb, display: "block" }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="96px" /></span>}
+              {x.texture ? <span style={{ position: "absolute", inset: 0, background: color.hex }} /> : <span style={{ position: "absolute", inset: x.thumb, display: "block" }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="96px" zoom={photo && x.label === "Detail" ? 1.8 : undefined} /></span>}
             </button>
           ))}
         </div>
@@ -58,10 +61,10 @@ export function ProductDetail({ p }: { p: Product }) {
           {v.texture ? (
             <div key={`t-${ci}`} className="nx-fade" style={{ position: "absolute", inset: 0, background: color.hex, backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px)" }} />
           ) : (
-            <div key={view} className="nx-art nx-fade" style={{ position: "absolute", inset: v.inset, transform: v.tf }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="(max-width: 1080px) 100vw, 55vw" priority /></div>
+            <div key={view} className="nx-art nx-fade" style={{ position: "absolute", inset: v.inset, transform: v.tf }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="(max-width: 1080px) 100vw, 55vw" priority zoom={photo && v.label === "Detail" ? 1.8 : undefined} /></div>
           )}
           {p.badge && <span style={{ position: "absolute", left: 18, top: 18, padding: "7px 12px", borderRadius: 99, background: "#F8F5EF", fontSize: 10.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase" }}>{p.badge}</span>}
-          <span style={{ position: "absolute", right: 18, bottom: 18, padding: "8px 14px", borderRadius: 99, background: "rgba(248,245,239,.9)", fontSize: 12 }}>{v.label} · {view + 1} / {VIEWS.length}</span>
+          <span style={{ position: "absolute", right: 18, bottom: 18, padding: "8px 14px", borderRadius: 99, background: "rgba(248,245,239,.9)", fontSize: 12 }}>{v.label} · {view + 1} / {views.length}</span>
         </div>
       </div>
 

@@ -55,8 +55,26 @@ export const SORTS = [
 export type ListingQuery = { category?: string; ids?: string[]; q?: string; sort?: string; price?: string; tone?: string[]; isNew?: boolean; sale?: boolean };
 
 
-/** Rendered product image for a colour (see scripts/render-products.mjs). */
-export const productImg = (id: string, colour = 0) => `/renders/${id}-${colour}.webp`;
+/**
+ * Product photos: free Unsplash photos (unsplash.com/license) of similar pieces, one per product.
+ * PLACEHOLDERS: replace with real photos of your own products before selling. Sources: docs/photo-credits.md.
+ */
+export const PHOTOS: Record<string, string> = {
+  halden: "photo-1590251024078-8a6d9f90b02d", saga: "photo-1759722665610-e13e59aa117b", orla: "photo-1763279934323-edb3735f6a6e",
+  juni: "photo-1727907146890-0f7814b6e811", sorrel: "photo-1780140765084-88e4e0d75528", ellis: "photo-1673103350993-b1b3052dd12c",
+  mira: "photo-1674390521253-79caf82d0ceb", tala: "photo-1597385326531-bfbf6c51c800", sela: "photo-1530006498959-b7884e829a04",
+  tove: "photo-1611486212557-88be5ff6f941", arlo: "photo-1758915753437-87b43014c557", kiri: "photo-1758977404038-8aa1845d6635",
+  luma: "photo-1617325247661-675ab4b64ae2", wren: "photo-1659398652648-b3b8b7c1beab", nara: "photo-1522771739844-6a9f6d5f14af",
+  olive: "photo-1657790520920-3e6d94f9b81e", lumo: "photo-1649194271420-b2ff52418a62", arc: "photo-1584259432689-f6894ce102be",
+  halo: "photo-1753932847231-7949af383b98", orbit: "photo-1623780569981-8ecf6b181928", ribbon: "photo-1601698015099-9459a95728fd",
+  hum: "photo-1761384409444-2f8359d67a69", pulse: "photo-1586943029669-98ae685c5c4c", sense: "photo-1753039495488-434a2fe53e41",
+  ember: "photo-1769595039596-a1946e655736", dune: "photo-1708232981795-2baec1d6687b", nova: "photo-1508705854614-be8c5cfdf17e",
+};
+
+/** Product image: its photo when there is one, otherwise the 3D render for that colour (scripts/render-products.mjs). */
+export const productImg = (id: string, colour = 0) =>
+  PHOTOS[id] ? `https://images.unsplash.com/${PHOTOS[id]}?auto=format&fit=crop&w=1600&q=80` : `/renders/${id}-${colour}.webp`;
+export const isPhoto = (src?: string) => !!src && src.startsWith("https://");
 /** A representative product image for each category tile. */
 export const CATEGORY_IMG: Record<string, string> = {
   "smart-home": "halo", "living-room": "halden", bedroom: "luma", "kitchen-dining": "kiri", "home-decor": "mira",
