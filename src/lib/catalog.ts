@@ -2,7 +2,7 @@
 // Data now lives in PostgreSQL (see prisma/schema.prisma and src/server/catalog.ts).
 // Prices on these objects are whole taka for display; the database stores paisa.
 
-export type ArtKind = "sofa" | "chair" | "lamp" | "vase" | "table" | "bed" | "shelf" | "plant";
+export type ArtKind = "sofa" | "chair" | "lamp" | "vase" | "table" | "bed" | "shelf" | "plant" | "bulb" | "speaker" | "puck" | "plug" | "strip";
 
 export type Product = {
   id: string;

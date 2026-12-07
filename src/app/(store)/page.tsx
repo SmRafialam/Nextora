@@ -1,5 +1,5 @@
-import { Hero } from "@/components/home/Hero";
-import { Hero3D, type HeroPiece } from "@/components/home/hero3d/Hero3D";
+import { GlowGallery, type GlowProduct } from "@/components/home/glow/GlowGallery";
+import type { ModelKey } from "@/components/home/glow/scene";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { ShopTheRoom } from "@/components/home/ShopTheRoom";
@@ -11,10 +11,15 @@ import { getAllProducts, newArrivals } from "@/server/catalog";
 
 export default async function HomePage() {
   const all = await getAllProducts();
-  const pick = (id: string): HeroPiece | undefined => { const p = all.find((x) => x.id === id); return p && { id: p.id, slug: p.slug, name: p.name, meta: p.meta, price: p.price }; };
+  // The five glowing pieces in the gallery row, in order, each with its 3D model.
+  const GALLERY: [string, ModelKey][] = [["lumo", "lumo"], ["halo", "halo"], ["orbit", "orbit"], ["hum", "hum"], ["arc", "arc"]];
+  const glow = GALLERY.flatMap(([id, model]): GlowProduct[] => {
+    const p = all.find((x) => x.id === id);
+    return p ? [{ id: p.id, slug: p.slug, name: p.name, price: p.price, description: p.description, colors: p.colors, model }] : [];
+  });
   return (
     <>
-      <Hero3D chair={pick("orla")} lamp={pick("sorrel")} sofa={pick("halden")} fallback={<Hero />} />
+      {glow.length > 0 && <GlowGallery products={glow} />}
       <CategoryGrid />
       <FeaturedProducts />
       <ShopTheRoom />

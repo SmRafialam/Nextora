@@ -12,7 +12,7 @@ export async function CategoryGrid() {
           <p className="nx-eyebrow" style={{ margin: "0 0 14px" }}>01 — Shop by space</p>
           <h2 className="nx-h2">Every room, <span style={{ fontStyle: "italic" }}>considered.</span></h2>
         </div>
-        <p style={{ margin: 0, maxWidth: 340, fontSize: 15, lineHeight: 1.7, color: "#4A4B47" }}>Eight worlds of natural materials and quiet forms — find where your next piece belongs.</p>
+        <p style={{ margin: 0, maxWidth: 340, fontSize: 15, lineHeight: 1.7, color: "#4A4B47" }}>Nine worlds, from natural materials and quiet forms to light that finds you — see where your next piece belongs.</p>
       </div>
       <div className="nx-cats">
         {CATEGORIES.map((c) => (

@@ -94,6 +94,12 @@ Cash on Delivery will be fully working. SSLCommerz, bKash and Nagad are ⛔ unti
 ## Phase 9 — Testing and optimisation ⬜
 ## Phase 10 — Production preparation ⬜
 
+## Smart home line-up and "Glow" 3D gallery (homepage)
+- ✅ New **Smart Home** category (now the big tile on the homepage grid) with 8 products: Lumo motion night light, Arc motion stair light, Halo smart lamp, Orbit colour bulb, Ribbon LED strip, Hum smart speaker, Pulse smart plug, Sense motion sensor; collection "Light that finds you". ⚠️ Prices, specs and copy are placeholders to replace with the real product data (`prisma/seed-data.ts`, or the admin later).
+- ✅ Homepage opens with a dark, full-screen 3D gallery (`src/components/home/glow/`), inspired by the motionsites "lamp shop" reference but built for Nestora's own products: five glowing products modelled in Three.js (no photos or videos needed), real-time bloom and shadows, endless row you drag (with inertia), sideways-scroll or move with ← →. Clicking a piece plays the reveal: one full 360° turn, the row fades, a dark plaster room with an arched niche fades in, the piece glides onto an oak plinth, then its name and a frosted product card (finish, price, Add to bag, Details) appear. In the product view the room drifts away from the cursor. Close / Esc plays it back.
+- Vertical scrolling still scrolls the page (the gallery does not trap it). Reduced motion: no spin or parallax. No WebGL: a simple text list of the products.
+- Checked by rendering in headless Chrome at 1440×1000 and 390×844: row, reveal, product card and close. The previous 3D scroll hero (`hero3d/`, commit 05b9b3e) is no longer on the homepage; its files are kept.
+
 ## How to run
 ```
 npm install

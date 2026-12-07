@@ -64,6 +64,42 @@ export function ProductArt({ kind, fill }: { kind: ArtKind; fill: string }) {
           <path d="M100 122c-6-30-26-46-44-48 2 24 20 42 44 48zM100 122c4-34 22-54 42-58 0 28-18 50-42 58zM100 122c-2-30 2-54 0-74" fill="#788575" />
           <path d="M76 120h48l-7 40H83z" fill={fill} />
         </>)}
+        {kind === "bulb" && (<>
+          <circle cx="100" cy="86" r="52" fill="#FFF3DC" stroke="none" opacity={0.75} />
+          <path d="M100 40c-24 0-42 18-42 40 0 15 8 26 18 34 5 4 7 9 7 15h34c0-6 2-11 7-15 10-8 18-19 18-34 0-22-18-40-42-40z" fill={fill} />
+          <path d="M88 108c4-12 8-22 12-34 4 12 8 22 12 34" fill="none" opacity={0.45} />
+          <rect x="83" y="129" width="34" height="10" rx="3" fill="#C9AE8A" />
+          <rect x="85" y="139" width="30" height="9" rx="3" fill="#C9AE8A" />
+          <path d="M92 148h16l-4 10h-8z" fill="#4A4B47" />
+        </>)}
+        {kind === "speaker" && (<>
+          {shadow(100, 166, 44)}
+          <rect x="64" y="46" width="72" height="116" rx="30" fill={fill} />
+          <ellipse cx="100" cy="56" rx="30" ry="8" fill="#F8F5EF" opacity={0.6} />
+          <path d="M70 70v80M80 66v90M90 64v94M100 64v94M110 64v94M120 66v90M130 70v80" fill="none" opacity={0.12} />
+          <ellipse cx="100" cy="150" rx="31" ry="6" fill="none" stroke="#E2B49C" strokeWidth={3} />
+        </>)}
+        {kind === "puck" && (<>
+          <ellipse cx="100" cy="146" rx="70" ry="16" fill="#FFF3DC" stroke="none" opacity={0.8} />
+          <rect x="56" y="80" width="88" height="46" rx="20" fill={fill} />
+          <ellipse cx="100" cy="94" rx="12" ry="9" fill="#4A4B47" />
+          <circle cx="96" cy="92" r="3" fill="#F8F5EF" stroke="none" opacity={0.7} />
+          <path d="M60 120c12 6 68 6 80 0" fill="none" opacity={0.25} />
+        </>)}
+        {kind === "plug" && (<>
+          {shadow(100, 160, 36)}
+          <rect x="66" y="58" width="68" height="96" rx="18" fill={fill} />
+          <circle cx="100" cy="98" r="18" fill="#F8F5EF" />
+          <path d="M94 92v12M106 92v12" fill="none" />
+          <circle cx="100" cy="134" r="4" fill="#788575" stroke="none" />
+          <path d="M86 58v-14M114 58v-14" fill="none" />
+        </>)}
+        {kind === "strip" && (<>
+          <path d="M30 140c30-50 50 10 80-30s40-70 60-60" fill="none" stroke="#FFE2BC" strokeWidth={22} opacity={0.6} />
+          <path d="M30 140c30-50 50 10 80-30s40-70 60-60" fill="none" stroke={fill} strokeWidth={10} />
+          <path d="M30 140c30-50 50 10 80-30s40-70 60-60" fill="none" stroke="#222321" strokeWidth={1.3} strokeDasharray="2 10" />
+          <rect x="18" y="138" width="20" height="14" rx="3" fill="#4A4B47" />
+        </>)}
       </g>
     </svg>
   );
