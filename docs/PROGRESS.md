@@ -114,6 +114,10 @@ Cash on Delivery will be fully working. SSLCommerz, bKash and Nagad are ⛔ unti
 - ⚠️ They show similar pieces, **not your actual products**: replace them with real photos of your own products before selling. Mapping: `PHOTOS` in `src/lib/catalog.ts`; sources: `docs/photo-credits.md`. One photo per product (colour swatches don't change the photo).
 - The 3D renders stay as a fallback for any product without a photo; the homepage 3D gallery is unchanged.
 
+## Real photos in every section; broader 3D gallery
+- ✅ Section photos (Unsplash, free licence) replace the drawn scenes: Shop the Room (markers pinned to the sofa, armchair, lamp and vase at any screen size), Our Philosophy, the Journal grid, the About hero and material close-ups (oak, linen, stoneware, rattan), and the sign-in panel. Sources: `docs/photo-credits.md`.
+- ✅ The homepage 3D gallery now mixes lights with decor and smart devices (Halo lamp, Mira vase, Hum speaker, olive tree, Ember lantern, Orla armchair, Nova lamp, Sense sensor, Tala vase, Lumo light), each shown at a similar height; headline "A calmer, smarter home."
+
 ## How to run
 ```
 npm install

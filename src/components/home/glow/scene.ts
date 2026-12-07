@@ -79,7 +79,7 @@ function buildRoom(mobile: boolean) {
   const room = new THREE.Group();
   const mats: THREE.Material[] = [];
   const m = <T extends THREE.Material>(x: T) => { x.transparent = true; mats.push(x); return x; };
-  const plaster = (hex: string) => m(new THREE.MeshStandardMaterial({ color: hex, roughness: 1, map: grainTex(10, 1) }));
+  const plaster = (hex: string) => m(new THREE.MeshStandardMaterial({ color: hex, roughness: 1 })); // plain, soft plaster
 
   // Back wall with an arched niche cut out of it.
   const wallShape = new THREE.Shape();
@@ -167,11 +167,12 @@ export function createGalleryScene(canvas: HTMLCanvasElement, products: { key: M
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.24;
+  scene.environmentIntensity = 0.32;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  scene.add(new THREE.HemisphereLight("#ffe7cc", "#120e0b", 0.3));
-  const key = new THREE.DirectionalLight("#ffe2c4", 0.6);
+  scene.add(new THREE.HemisphereLight("#ffe7cc", "#120e0b", 0.4));
+  // Warm key light so the decor pieces (vases, chair, tree) read on the dark stage.
+  const key = new THREE.DirectionalLight("#ffe2c4", 1.05);
   key.position.set(-3, 6, 5);
   scene.add(key);
   // One warm light that follows the chosen product in the reveal (instead of a light per product).
@@ -190,6 +191,9 @@ export function createGalleryScene(canvas: HTMLCanvasElement, products: { key: M
   const ROW_Z = 1.2;
   const items = products.map((p, i) => {
     const model = buildModel(p.key, p.fill);
+    // Show every piece at a similar height (an armchair and a night light side by side).
+    const fit = THREE.MathUtils.clamp(0.8 / model.height, 0.5, 1.6);
+    model.group.scale.setScalar(fit);
     const holder = new THREE.Group(); // position/scale; model.group spins inside it
     holder.add(model.group);
     model.group.traverse((o) => { o.userData.index = i; });
@@ -204,7 +208,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, products: { key: M
     const materials: THREE.Material[] = [];
     holder.traverse((o) => { if (o instanceof THREE.Mesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mm) => { if (!materials.includes(mm)) materials.push(mm); }); });
     materials.forEach((mm) => { mm.userData.baseOpacity = mm.opacity; mm.transparent = true; });
-    return { model, holder, pool, blob, materials, rowX: 0, height: model.height };
+    return { model, holder, pool, blob, materials, rowX: 0, height: model.height * fit };
   });
 
   const samples = opts.mobile ? 0 : 4;

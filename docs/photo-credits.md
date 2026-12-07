@@ -34,3 +34,21 @@ product before selling. The mapping lives in `src/lib/catalog.ts` (`PHOTOS`).
 | ember | https://unsplash.com/photos/an-old-lantern-glows-warmly-in-the-darkness-_HkXJtahtss |
 | dune | https://unsplash.com/photos/a-lamp-that-is-lit-up-in-the-dark-7n5vow7nIE0 |
 | nova | https://unsplash.com/photos/selective-focus-photography-of-lamp-and-bottles-with-glassware-v9xFxOlqYMw |
+
+## Section photos (`SCENES` in `src/lib/catalog.ts`)
+
+| Section | Unsplash photo |
+|---|---|
+| Shop the room (Sage Reading Corner) | https://unsplash.com/photos/a-living-room-with-a-green-couch-and-a-coffee-table-0JGRXomKXSw |
+| Our philosophy | https://unsplash.com/photos/dried-pampas-grass-in-green-demijohn-casting-shadow-PcMvfJUvVLo |
+| Journal: living | https://unsplash.com/photos/a-living-room-with-a-large-green-couch-VZ2z8ozzy10 |
+| Journal: bedroom | https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-nightstand-t89kCbehAXs |
+| Journal: dining | https://unsplash.com/photos/white-candles-on-round-table-4CnaFQRDI0A |
+| Journal: green corners | https://unsplash.com/photos/snake-plant-in-vase-MBsReSZ2WNM |
+| Journal: shelf | https://unsplash.com/photos/white-ceramic-mugs-on-brown-wooden-table-qnWMnsDwdiw |
+| About hero | https://unsplash.com/photos/modern-living-room-with-natural-light-and-wooden-accents-2cfj0Y5ch00 |
+| Sign-in panel | https://unsplash.com/photos/a-living-room-with-a-couch-and-a-chair-dq6QFozU9C4 |
+| Material: oak | https://unsplash.com/photos/a-close-up-of-a-wood-grain-surface-r8-oiPmRXmk |
+| Material: linen | https://unsplash.com/photos/a-close-up-of-a-bed-with-a-white-sheet-2NDtPNiLcD0 |
+| Material: stoneware | https://unsplash.com/photos/selective-focus-photography-of-round-white-ceramic-container-E-9uEmQNWeY |
+| Material: rattan | https://unsplash.com/photos/close-up-of-a-woven-natural-fiber-basket-texture-O73A0SmCAqE |

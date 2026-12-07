@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProductArt } from "@/components/ProductArt";
-import { productImg } from "@/lib/catalog";
+import { ScenePhoto } from "@/components/ScenePhoto";
 import { IconArrowRight } from "@/components/icons";
 import { ProcessSteps } from "@/components/about/ProcessSteps";
 
@@ -16,6 +15,7 @@ const BELIEFS = [
   ["02", "Quiet design", "Soft lines, warm neutrals and proportions that suit apartments and family homes alike. Every collection is designed to sit well together."],
   ["03", "Made to stay", "Removable covers, replaceable parts and a craftsmanship guarantee — because the most sustainable piece is the one you never need to replace."],
 ];
+const MAT_PHOTO: Record<string, "oak" | "linen" | "stoneware" | "rattan"> = { "Solid oak": "oak", "Washed linen": "linen", Stoneware: "stoneware", Rattan: "rattan" };
 const MATS = [
   ["Solid oak", "#C9AE8A", "repeating-linear-gradient(92deg, rgba(107,82,62,.18) 0 2px, transparent 2px 9px, rgba(255,255,255,.08) 9px 11px, transparent 11px 22px)", "Kiln-dried and finished with natural hard-wax oil."],
   ["Washed linen", "#D8CBB5", "repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 4px)", "Breathable, softer with every wash."],
@@ -34,11 +34,7 @@ export default function AboutPage() {
             <p style={{ margin: 0, maxWidth: 460, fontSize: 17, lineHeight: 1.75, color: "#45463F" }}>Nestora began with a simple question: why is it so hard to find furniture that feels calm, lasts for years and suits the homes we actually live in? We are building the answer, one considered piece at a time.</p>
           </div>
           <div className="nx-rise" aria-hidden="true" style={{ position: "relative", aspectRatio: "4 / 5", borderRadius: 4, overflow: "hidden", background: "#E9DFD0", animationDelay: ".2s" }}>
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "30%", background: "#D3C1A8" }} />
-            <div style={{ position: "absolute", left: "16%", right: "16%", top: "9%", height: "58%", borderRadius: "999px 999px 0 0", background: "#FFFDF8", boxShadow: "inset 0 0 0 12px #EFE5D5" }} />
-            <div style={{ position: "absolute", left: "50%", top: "10%", bottom: "33%", width: 1, background: "#D9CBB6" }} />
-            <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "10%", height: "36%" }}><ProductArt kind="sofa" fill="#8E9A89" img={productImg("halden")} sizes="40vw" /></div>
-            <div style={{ position: "absolute", right: "4%", width: "24%", bottom: "26%", height: "30%" }}><ProductArt kind="lamp" fill="#F3ECE1" img={productImg("sorrel")} sizes="15vw" /></div>
+            <ScenePhoto k="about" alt="" sizes="(max-width: 960px) 100vw, 45vw" priority />
           </div>
         </div>
       </section>
@@ -75,7 +71,7 @@ export default function AboutPage() {
         <div className="nx-cols4">
           {MATS.map(([name, base, tex, note]) => (
             <div key={name} className="nx-mat nx-reveal" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ aspectRatio: "3 / 4", borderRadius: 4, overflow: "hidden", position: "relative" }}><div className="nx-mat-t" style={{ position: "absolute", inset: 0, backgroundColor: base, backgroundImage: tex }} /></div>
+              <div style={{ aspectRatio: "3 / 4", borderRadius: 4, overflow: "hidden", position: "relative" }}><div className="nx-mat-t" style={{ position: "absolute", inset: 0, backgroundColor: base, backgroundImage: tex }}><ScenePhoto k={MAT_PHOTO[name]} alt={`${name} close-up`} sizes="(max-width: 960px) 50vw, 25vw" /></div></div>
               <span className="nx-f" style={{ fontSize: 24 }}>{name}</span>
               <span style={{ fontSize: 14, lineHeight: 1.6, color: "#45463F", marginTop: -6 }}>{note}</span>
             </div>

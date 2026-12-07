@@ -11,8 +11,8 @@ import { getAllProducts, newArrivals } from "@/server/catalog";
 
 export default async function HomePage() {
   const all = await getAllProducts();
-  // The eight glowing pieces in the gallery row, in order, each with its 3D model.
-  const GALLERY: ModelKey[] = ["lumo", "halo", "ember", "orbit", "dune", "hum", "nova", "arc"];
+  // The gallery row: glowing lights mixed with decor and smart devices in the gallery row, in order, each with its 3D model.
+  const GALLERY: ModelKey[] = ["halo", "mira", "hum", "olive", "ember", "orla", "nova", "sense", "tala", "lumo"];
   const glow = GALLERY.flatMap((id): GlowProduct[] => {
     const p = all.find((x) => x.id === id);
     return p ? [{ id: p.id, slug: p.slug, name: p.name, price: p.price, description: p.description, colors: p.colors, model: id }] : [];

@@ -198,11 +198,11 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
 
   const short = p.name.split(" ")[0];
   return (
-    <section ref={stageRef} className={`nx-glow ${gloock.variable}${open ? " is-open" : ""}`} aria-label="Smart lighting gallery" aria-roledescription="carousel" tabIndex={0}>
+    <section ref={stageRef} className={`nx-glow ${gloock.variable}${open ? " is-open" : ""}`} aria-label="Featured smart home and decor" aria-roledescription="carousel" tabIndex={0}>
       <canvas ref={canvasRef} className="nx-glow-canvas" aria-hidden="true" style={{ opacity: mode === "ready" ? 1 : 0 }} />
 
       <div ref={chromeRef} className="nx-glow-chrome" style={{ opacity: 0 }}>
-        <h2 className="nx-glow-word"><span className="sq">Light that finds you.</span></h2>
+        <h2 className="nx-glow-word"><span className="sq">A calmer, smarter home.</span></h2>
         <nav className="nx-glow-panel" aria-label="Shop smart home">
           <Link href="/search" className="nx-glow-search">Search<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg></Link>
           <ul>{NAV.map((n) => <li key={n.href}><Link href={n.href}><span className="sq">{n.label}</span></Link></li>)}</ul>
@@ -212,7 +212,7 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
 
       {mode === "fallback" && (
         <div className="nx-glow-fallback">
-          <h2 className="nx-glow-word"><span className="sq">Light that finds you.</span></h2>
+          <h2 className="nx-glow-word"><span className="sq">A calmer, smarter home.</span></h2>
           <ul>{products.map((x) => <li key={x.id}><Link href={`/product/${x.slug}`}>{x.name} · {formatBDT(x.price)}</Link></li>)}</ul>
         </div>
       )}

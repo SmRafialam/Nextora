@@ -80,3 +80,14 @@ export const CATEGORY_IMG: Record<string, string> = {
   "smart-home": "halo", "living-room": "halden", bedroom: "luma", "kitchen-dining": "kiri", "home-decor": "mira",
   lighting: "ellis", furniture: "orla", storage: "wren", outdoor: "olive",
 };
+
+/** Lifestyle and material photos for page sections (Unsplash, free licence; sources in docs/photo-credits.md). */
+export const SCENES = {
+  room: "photo-1632119580908-ae947d4c7691", philosophy: "photo-1784652587200-5d812015800f",
+  living: "photo-1738168246881-40f35f8aba0a", bedroom: "photo-1642204525589-978a8117a6e5", dining: "photo-1606380588787-8df71f764c00",
+  green: "photo-1567225557594-88d73e55f2cb", shelf: "photo-1592178036823-ccb0e0e67562", about: "photo-1772797583328-f83bc3f94f80",
+  auth: "photo-1646107543597-e95b90ba4081", oak: "photo-1644931551533-02906718127f", linen: "photo-1634665810235-011d663754e7",
+  stoneware: "photo-1572725350945-a2d24faa89b0", rattan: "photo-1777332546255-818d0cc8aff9",
+} as const;
+export type SceneKey = keyof typeof SCENES;
+export const sceneImg = (k: SceneKey) => `https://images.unsplash.com/${SCENES[k]}?auto=format&fit=crop&w=2000&q=80`;

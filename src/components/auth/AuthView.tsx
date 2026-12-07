@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { ProductArt } from "@/components/ProductArt";
-import { productImg } from "@/lib/catalog";
+import { ScenePhoto } from "@/components/ScenePhoto";
 import { IconArrowLeft } from "@/components/icons";
 import { loginAction, registerAction, requestResetAction, type AuthState } from "@/app/(auth)/actions";
 
@@ -20,13 +19,10 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="nx-auth">
       <div className="nx-authart" style={{ position: "relative", overflow: "hidden", background: "#E9DFD0", minHeight: 900 }}>
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #EFE6D8 0%, #E3D5C2 72%)" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "26%", background: "#D3C1A8" }} />
-        <div style={{ position: "absolute", left: "18%", right: "18%", top: "14%", height: "52%", borderRadius: "999px 999px 4px 4px", background: "#FFFDF8", boxShadow: "inset 0 0 0 12px #EFE5D5" }} />
-        <div style={{ position: "absolute", left: "22%", right: "22%", bottom: "14%", height: "34%" }}><ProductArt kind="chair" fill="#C68C70" img={productImg("orla", 2)} sizes="30vw" /></div>
-        <div style={{ position: "absolute", left: "6%", width: "22%", bottom: "16%", height: "30%" }}><ProductArt kind="plant" fill="#F1ECE3" img={productImg("olive")} sizes="15vw" /></div>
+        <ScenePhoto k="auth" alt="" sizes="(max-width: 900px) 100vw, 50vw" priority />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(248,245,239,.55) 0%, rgba(248,245,239,0) 22%, rgba(20,16,12,0) 55%, rgba(20,16,12,.55) 100%)" }} />
         <Link href="/" aria-label="Nestora home" style={{ position: "absolute", left: 40, top: 36 }}><span className="nx-f" style={{ fontSize: 26, letterSpacing: ".32em" }}>NEST<span style={{ fontStyle: "italic", color: "#9A5B40" }}>O</span>RA</span></Link>
-        <p className="nx-f nx-rise" style={{ position: "absolute", left: 40, right: 40, bottom: 40, margin: 0, fontSize: "clamp(26px, 2.6vw, 38px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.2 }}>A home is never finished.<br />Welcome back to yours.</p>
+        <p className="nx-f nx-rise" style={{ position: "absolute", left: 40, right: 40, bottom: 40, margin: 0, fontSize: "clamp(26px, 2.6vw, 38px)", fontWeight: 300, fontStyle: "italic", lineHeight: 1.2, color: "#F8F5EF" }}>A home is never finished.<br />Welcome back to yours.</p>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "56px clamp(16px, 5vw, 80px)" }}>
         <div className="nx-rise" style={{ width: "100%", maxWidth: 440, display: "flex", flexDirection: "column", gap: 24 }}>

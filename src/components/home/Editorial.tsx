@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ProductArt } from "@/components/ProductArt";
-import { productImg } from "@/lib/catalog";
+import { ScenePhoto } from "@/components/ScenePhoto";
 
 const VALUES = [["Natural", "Solid oak, linen, stoneware, rattan."], ["Considered", "Designed to sit well together."], ["Lasting", "Made to be lived in, for years."]];
 
@@ -9,12 +8,7 @@ export function Editorial() {
     <section id="story" className="nx-wrap" style={{ paddingTop: 140, paddingBottom: 40 }}>
       <div className="nx-split">
         <div className="nx-reveal nx-zoom" style={{ gridColumn: "1 / span 6", aspectRatio: "4 / 5", borderRadius: 4, background: "#E9DFD0" }}>
-          <div className="nx-art" style={{ position: "absolute", inset: 0 }}>
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "30%", background: "#D3C1A8" }} />
-            <div style={{ position: "absolute", left: "14%", right: "14%", top: "10%", height: "58%", borderRadius: "999px 999px 0 0", background: "#F8F5EF" }} />
-            <div style={{ position: "absolute", left: "22%", right: "22%", bottom: "12%", height: "30%" }}><ProductArt kind="table" fill="#B89B7A" img={productImg("tove")} sizes="20vw" /></div>
-            <div style={{ position: "absolute", left: "40%", width: "20%", bottom: "33%", height: "22%" }}><ProductArt kind="vase" fill="#C68C70" img={productImg("mira")} sizes="12vw" /></div>
-          </div>
+          <ScenePhoto k="philosophy" alt="Dried pampas grass in a green glass bottle, casting a soft shadow" sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
         <div className="nx-reveal" style={{ gridColumn: "8 / span 5", display: "flex", flexDirection: "column", gap: 28 }}>
           <p className="nx-eyebrow" style={{ margin: 0 }}>04 — Our philosophy</p>

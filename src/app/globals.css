@@ -280,7 +280,7 @@ header .nx-icon{width:40px;height:40px}
 .nx-glow .sq{display:inline-block;transform:scaleX(.66);transform-origin:0 50%;white-space:nowrap}
 .nx-glow-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;transition:opacity .9s var(--nx-ease)}
 .nx-glow-chrome{position:absolute;inset:0;pointer-events:none}
-.nx-glow-word{position:absolute;left:50%;top:calc(22*var(--u));transform:translateX(-50%);margin:0;font-family:var(--font-gloock),Georgia,serif;font-weight:400;font-size:calc(150*var(--u));line-height:1;letter-spacing:-.01em;color:#f3e6da;white-space:nowrap}
+.nx-glow-word{position:absolute;left:50%;top:calc(22*var(--u));transform:translateX(-50%);margin:0;font-family:var(--font-gloock),Georgia,serif;font-weight:400;font-size:calc(136*var(--u));line-height:1;letter-spacing:-.01em;color:#f3e6da;white-space:nowrap}
 .nx-glow-word .sq{transform-origin:50% 50%}
 .nx-glow-panel{position:absolute;top:calc(17*var(--ui));right:calc(13*var(--ui));width:calc(164*var(--ui));border-radius:calc(18*var(--ui));padding:calc(8*var(--ui)) calc(8*var(--ui)) calc(20*var(--ui));background:rgba(30,22,17,.62);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);pointer-events:auto}
 .nx-glow-search{display:flex;justify-content:space-between;align-items:center;height:calc(30*var(--ui));padding:0 calc(10*var(--ui));border-radius:calc(12*var(--ui));background:rgba(243,230,218,.05);font-size:calc(13*var(--ui));color:rgba(243,230,218,.55)!important}
