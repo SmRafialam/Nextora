@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 
 const VALUES = [["Natural", "Solid oak, linen, stoneware, rattan."], ["Considered", "Designed to sit well together."], ["Lasting", "Made to be lived in, for years."]];
 
@@ -11,8 +12,8 @@ export function Editorial() {
           <div className="nx-art" style={{ position: "absolute", inset: 0 }}>
             <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "30%", background: "#D3C1A8" }} />
             <div style={{ position: "absolute", left: "14%", right: "14%", top: "10%", height: "58%", borderRadius: "999px 999px 0 0", background: "#F8F5EF" }} />
-            <div style={{ position: "absolute", left: "22%", right: "22%", bottom: "12%", height: "30%" }}><ProductArt kind="table" fill="#B89B7A" /></div>
-            <div style={{ position: "absolute", left: "40%", width: "20%", bottom: "33%", height: "22%" }}><ProductArt kind="vase" fill="#C68C70" /></div>
+            <div style={{ position: "absolute", left: "22%", right: "22%", bottom: "12%", height: "30%" }}><ProductArt kind="table" fill="#B89B7A" img={productImg("tove")} sizes="20vw" /></div>
+            <div style={{ position: "absolute", left: "40%", width: "20%", bottom: "33%", height: "22%" }}><ProductArt kind="vase" fill="#C68C70" img={productImg("mira")} sizes="12vw" /></div>
           </div>
         </div>
         <div className="nx-reveal" style={{ gridColumn: "8 / span 5", display: "flex", flexDirection: "column", gap: 28 }}>

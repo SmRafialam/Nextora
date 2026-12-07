@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatBDT } from "@/lib/format";
 import type { PricedLine } from "@/lib/pricing";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { CopyChip } from "./CopyChip";
 
 export type OrderSummary = {
@@ -76,7 +77,7 @@ export function OrderView({ o }: { o: OrderSummary }) {
           <h2 className="nx-f" style={{ margin: "0 0 8px", fontSize: 30, fontWeight: 400 }}>Your pieces</h2>
           {o.lines.map((l) => (
             <div key={`${l.id}-${l.c}`} style={{ display: "flex", gap: 18, alignItems: "center", padding: "20px 0", borderBottom: "1px solid rgba(34,35,33,.1)" }}>
-              <span style={{ width: 96, height: 110, flex: "none", borderRadius: 4, background: l.p.bg, padding: 12, display: "block" }}><ProductArt kind={l.p.kind} fill={l.color.hex} /></span>
+              <span style={{ width: 96, height: 110, flex: "none", borderRadius: 4, background: l.p.bg, padding: 12, display: "block" }}><ProductArt kind={l.p.kind} fill={l.color.hex} img={productImg(l.id, l.c)} sizes="120px" /></span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}><span className="nx-f" style={{ fontSize: 20 }}>{l.p.name}</span><span style={{ fontSize: 13, color: "#5C5D59" }}>{l.color.name} · Qty {l.q}</span></span>
               <span style={{ fontSize: 15, fontWeight: 600, whiteSpace: "nowrap" }}>{formatBDT(l.total)}</span>
             </div>

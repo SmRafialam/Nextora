@@ -6,6 +6,7 @@ import { useMounted } from "@/lib/useMounted";
 import { useCatalog } from "@/components/CatalogProvider";
 import { formatBDT } from "@/lib/format";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconArrowRight, IconCheck, IconClose, IconHeart } from "@/components/icons";
 import { Swatches } from "./ProductCard";
 import { useState } from "react";
@@ -60,7 +61,7 @@ function CartDrawer() {
           )}
           {lines.map(({ x, p, color }) => (
             <div key={`${x.id}-${x.c}`} className="nx-pop" style={{ display: "flex", gap: 16, padding: "18px 0", borderBottom: "1px solid rgba(34,35,33,.08)" }}>
-              <div style={{ width: 92, height: 108, flex: "none", borderRadius: 4, background: p.bg, padding: 12 }}><ProductArt kind={p.kind} fill={color.hex} /></div>
+              <div style={{ width: 92, height: 108, flex: "none", borderRadius: 4, background: p.bg, padding: 12 }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(x.id, x.c)} sizes="100px" /></div>
               <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span className="nx-f" style={{ fontSize: 17 }}>{p.name}</span><span style={{ fontSize: 14, fontWeight: 600, whiteSpace: "nowrap" }}>{formatBDT(p.price * x.q)}</span></div>
                 <span style={{ fontSize: 12.5, color: "#5C5D59" }}>{color.name}</span>
@@ -99,7 +100,7 @@ function QuickView() {
     <div role="dialog" aria-modal="true" aria-label={`Quick view: ${p.name}`} style={{ position: "fixed", inset: 0, zIndex: 70, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
       <button className="nx-fade" aria-label="Close quick view" onClick={() => openQuick(null)} style={{ position: "absolute", inset: 0, border: 0, background: "rgba(34,35,33,.45)", backdropFilter: "blur(4px)", cursor: "pointer" }} />
       <div className="nx-pop nx-qv" style={{ position: "relative", width: "min(960px, 100%)", maxHeight: "calc(100dvh - 32px)", overflow: "auto", background: "#F8F5EF", borderRadius: 6 }}>
-        <div style={{ background: p.bg, minHeight: 320, padding: "12%", display: "flex" }}><ProductArt kind={p.kind} fill={color.hex} /></div>
+        <div style={{ background: p.bg, minHeight: 320, padding: "12%", display: "flex" }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="(max-width: 760px) 80vw, 40vw" /></div>
         <div style={{ padding: "clamp(24px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: 18 }}>
           <button className="nx-icon" aria-label="Close quick view" onClick={() => openQuick(null)} style={{ alignSelf: "flex-end", margin: "-12px -12px 0 0" }}><IconClose /></button>
           <span className="nx-eyebrow" style={{ fontSize: 11 }}>{p.type}</span>

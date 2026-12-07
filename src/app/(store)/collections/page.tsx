@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllProducts, getCollections } from "@/server/catalog";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconArrowUpRight } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default async function CollectionsPage() {
       <section className="nx-wrap" style={{ paddingBottom: 120, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 520px), 1fr))", gap: 24 }}>
         {COLLECTIONS.map((c) => (
           <Link key={c.slug} href={`/collections/${c.slug}`} className="nx-cat nx-zoom nx-reveal" style={{ borderRadius: 4, background: c.bg, minHeight: 440, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 28 }}>
-            <div className="nx-art" style={{ position: "absolute", inset: "10% 24% 34%" }}><ProductArt kind={c.kind} fill={c.fill} /></div>
+            <div className="nx-art" style={{ position: "absolute", inset: "10% 24% 34%" }}><ProductArt kind={c.kind} fill={c.fill} img={c.ids[0] ? productImg(c.ids[0]) : undefined} sizes="(max-width: 760px) 80vw, 40vw" /></div>
             <div className="nx-cat-label" style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <span className="nx-f" style={{ fontSize: 36, lineHeight: 1, letterSpacing: "-.02em" }}>{c.title[0]} <span style={{ fontStyle: "italic" }}>{c.title[1]}</span></span>

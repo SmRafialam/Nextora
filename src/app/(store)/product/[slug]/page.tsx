@@ -5,6 +5,7 @@ import { getAllProducts, getCategory, getProductBySlug, relatedProducts } from "
 import { formatBDT } from "@/lib/format";
 import { ProductDetail } from "@/components/shop/ProductDetail";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -73,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="nx-grid4">
           {related.map((r) => (
             <Link key={r.id} href={`/product/${r.slug}`} className="nx-card nx-reveal" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <span className="nx-zoom" style={{ display: "block", aspectRatio: "1 / 1", borderRadius: 4, background: r.bg }}><span className="nx-art" style={{ position: "absolute", inset: "16%", display: "block" }}><ProductArt kind={r.kind} fill={r.colors[0].hex} /></span></span>
+              <span className="nx-zoom" style={{ display: "block", aspectRatio: "1 / 1", borderRadius: 4, background: r.bg }}><span className="nx-art" style={{ position: "absolute", inset: "16%", display: "block" }}><ProductArt kind={r.kind} fill={r.colors[0].hex} img={productImg(r.id)} /></span></span>
               <span style={{ display: "flex", justifyContent: "space-between", gap: 12 }}><span className="nx-f" style={{ fontSize: 18 }}>{r.name}</span><span style={{ fontSize: 14, fontWeight: 600, whiteSpace: "nowrap" }}>{formatBDT(r.price)}</span></span>
             </Link>
           ))}

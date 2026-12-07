@@ -6,6 +6,7 @@ import { useMounted } from "@/lib/useMounted";
 import { useShop } from "@/store/shop";
 import { useCatalog } from "@/components/CatalogProvider";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import Link from "next/link";
 
 const CITIES = ["Dhaka", "Chattogram", "Sylhet", "Khulna", "Rajshahi", "Other"];
@@ -177,7 +178,7 @@ export function CheckoutView() {
           {!mounted && (<><div className="nx-skel" style={{ height: 72 }} /><div className="nx-skel" style={{ height: 72 }} /></>)}
           {t.lines.map((l) => (
             <div key={`${l.id}-${l.c}`} style={{ display: "flex", gap: 14, alignItems: "center" }}>
-              <span style={{ position: "relative", width: 64, height: 72, flex: "none", borderRadius: 4, background: l.p.bg, padding: 8 }}><ProductArt kind={l.p.kind} fill={l.color.hex} /><span style={{ position: "absolute", top: -6, right: -6, minWidth: 20, height: 20, borderRadius: 99, background: "#222321", color: "#F8F5EF", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center" }}>{l.q}</span></span>
+              <span style={{ position: "relative", width: 64, height: 72, flex: "none", borderRadius: 4, background: l.p.bg, padding: 8 }}><ProductArt kind={l.p.kind} fill={l.color.hex} img={productImg(l.id, l.c)} sizes="120px" /><span style={{ position: "absolute", top: -6, right: -6, minWidth: 20, height: 20, borderRadius: 99, background: "#222321", color: "#F8F5EF", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center" }}>{l.q}</span></span>
               <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 14, fontWeight: 600 }}>{l.p.name}</span><span style={{ fontSize: 12.5, color: "#5C5D59" }}>{l.color.name}</span></span>
               <span style={{ fontSize: 14, whiteSpace: "nowrap" }}>{formatBDT(l.total)}</span>
             </div>

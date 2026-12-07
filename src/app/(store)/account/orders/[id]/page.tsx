@@ -7,6 +7,7 @@ import { STEPS, fmtDate, getUserOrder, requireUser, statusView, taka } from "@/s
 import { orderLines } from "@/server/orderView";
 import { BuyAgain } from "@/components/account/OrderBits";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -40,7 +41,7 @@ export default async function OrderDetailPage({ params }: Props) {
         <h3 className="nx-f" style={{ margin: "0 0 4px", fontSize: 24, fontWeight: 400 }}>Pieces</h3>
         {o.items.map((i) => (
           <div key={i.id} style={{ display: "flex", gap: 16, alignItems: "center", padding: "16px 0", borderBottom: "1px solid rgba(34,35,33,.1)" }}>
-            <Link href={`/product/${i.variant.product.slug}`} aria-label={i.productName} style={{ width: 72, height: 84, flex: "none", borderRadius: 4, background: i.variant.product.bg, padding: 10, display: "block" }}><ProductArt kind={i.variant.product.artKind as ArtKind} fill={i.variant.colorHex} /></Link>
+            <Link href={`/product/${i.variant.product.slug}`} aria-label={i.productName} style={{ width: 72, height: 84, flex: "none", borderRadius: 4, background: i.variant.product.bg, padding: 10, display: "block" }}><ProductArt kind={i.variant.product.artKind as ArtKind} fill={i.variant.colorHex} img={productImg(i.variant.productId, i.variant.position)} sizes="80px" /></Link>
             <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}><span className="nx-f" style={{ fontSize: 19 }}>{i.productName}</span><span style={{ fontSize: 13, color: "#5C5D59" }}>{i.colorName} · Qty {i.quantity}</span></span>
             <span style={{ fontSize: 15, fontWeight: 600, whiteSpace: "nowrap" }}>{formatBDT(taka(i.unitPricePaisa * i.quantity))}</span>
           </div>

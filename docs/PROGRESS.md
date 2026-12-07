@@ -100,6 +100,15 @@ Cash on Delivery will be fully working. SSLCommerz, bKash and Nagad are ⛔ unti
 - Vertical scrolling still scrolls the page (the gallery does not trap it). Reduced motion: no spin or parallax. No WebGL: a simple text list of the products.
 - Checked by rendering in headless Chrome at 1440×1000 and 390×844: row, reveal, product card and close. The previous 3D scroll hero (`hero3d/`, commit 05b9b3e) is no longer on the homepage; its files are kept.
 
+## Speed, three new lights and rendered product images
+- ✅ **Faster gallery:** draws only when something moves (row, reveal, cursor parallax) instead of every frame; products have no lights of their own (glow is emissive + bloom, one shared light in the reveal); shadows only in the reveal room; capped pixel ratio with automatic resolution drop on slow devices; hover hit-testing throttled.
+- ✅ **Faster pages:** catalogue reads are cached for 5 minutes (tag `catalog`). After re-seeding, changes can take up to 5 minutes to appear (or restart the server).
+- ✅ Development mode (`npm run dev`) is slow by design (it compiles pages on demand). Judge speed on the production build: `npm run build` then `npm start` — pages respond in about 0.02–0.09 s locally.
+- ✅ **New lights:** Ember rechargeable lantern, Dune sunset lamp, Nova globe lamp (placeholder prices/specs). The gallery row now shows eight glowing pieces.
+- ✅ **Rendered product images:** every product and colour (58 images, `public/renders`) is rendered from 3D models (`src/lib/three/models.ts`) in a soft warm studio light with natural shadows, and used across the shop, product pages, bag, checkout, wishlist, orders, categories, collections and editorial sections (served through Next.js image optimisation, about 7 KB per card image). The line drawings remain as a fallback.
+- To re-render after changing a model or adding a product: run `npm run dev`, then `node scripts/render-products.mjs` (or `node scripts/render-products.mjs <productId>`). `/studio` exists only in development.
+- These are CG renders, not photographs: replace with real product photos before launch where possible.
+
 ## How to run
 ```
 npm install

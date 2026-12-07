@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconArrowRight } from "@/components/icons";
 import { ProcessSteps } from "@/components/about/ProcessSteps";
 
@@ -36,8 +37,8 @@ export default function AboutPage() {
             <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "30%", background: "#D3C1A8" }} />
             <div style={{ position: "absolute", left: "16%", right: "16%", top: "9%", height: "58%", borderRadius: "999px 999px 0 0", background: "#FFFDF8", boxShadow: "inset 0 0 0 12px #EFE5D5" }} />
             <div style={{ position: "absolute", left: "50%", top: "10%", bottom: "33%", width: 1, background: "#D9CBB6" }} />
-            <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "10%", height: "36%" }}><ProductArt kind="sofa" fill="#8E9A89" /></div>
-            <div style={{ position: "absolute", right: "4%", width: "24%", bottom: "26%", height: "30%" }}><ProductArt kind="lamp" fill="#F3ECE1" /></div>
+            <div style={{ position: "absolute", left: "8%", right: "8%", bottom: "10%", height: "36%" }}><ProductArt kind="sofa" fill="#8E9A89" img={productImg("halden")} sizes="40vw" /></div>
+            <div style={{ position: "absolute", right: "4%", width: "24%", bottom: "26%", height: "30%" }}><ProductArt kind="lamp" fill="#F3ECE1" img={productImg("sorrel")} sizes="15vw" /></div>
           </div>
         </div>
       </section>

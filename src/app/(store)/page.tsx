@@ -11,11 +11,11 @@ import { getAllProducts, newArrivals } from "@/server/catalog";
 
 export default async function HomePage() {
   const all = await getAllProducts();
-  // The five glowing pieces in the gallery row, in order, each with its 3D model.
-  const GALLERY: [string, ModelKey][] = [["lumo", "lumo"], ["halo", "halo"], ["orbit", "orbit"], ["hum", "hum"], ["arc", "arc"]];
-  const glow = GALLERY.flatMap(([id, model]): GlowProduct[] => {
+  // The eight glowing pieces in the gallery row, in order, each with its 3D model.
+  const GALLERY: ModelKey[] = ["lumo", "halo", "ember", "orbit", "dune", "hum", "nova", "arc"];
+  const glow = GALLERY.flatMap((id): GlowProduct[] => {
     const p = all.find((x) => x.id === id);
-    return p ? [{ id: p.id, slug: p.slug, name: p.name, price: p.price, description: p.description, colors: p.colors, model }] : [];
+    return p ? [{ id: p.id, slug: p.slug, name: p.name, price: p.price, description: p.description, colors: p.colors, model: id }] : [];
   });
   return (
     <>

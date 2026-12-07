@@ -54,3 +54,11 @@ export const SORTS = [
 
 export type ListingQuery = { category?: string; ids?: string[]; q?: string; sort?: string; price?: string; tone?: string[]; isNew?: boolean; sale?: boolean };
 
+
+/** Rendered product image for a colour (see scripts/render-products.mjs). */
+export const productImg = (id: string, colour = 0) => `/renders/${id}-${colour}.webp`;
+/** A representative product image for each category tile. */
+export const CATEGORY_IMG: Record<string, string> = {
+  "smart-home": "halo", "living-room": "halden", bedroom: "luma", "kitchen-dining": "kiri", "home-decor": "mira",
+  lighting: "ellis", furniture: "orla", storage: "wren", outdoor: "olive",
+};

@@ -33,6 +33,7 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const sceneRef = useRef<GalleryScene | null>(null);
   const phaseRef = useRef<Phase>("row");
+  const kickRef = useRef<() => void>(() => {});
   const [sel, setSel] = useState(0);
   const [colour, setColour] = useState(0);
   const [mode, setMode] = useState<"loading" | "ready" | "fallback">("loading");
@@ -44,20 +45,21 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
     if (!sceneRef.current || phaseRef.current !== "row") return;
     setSel(i); setColour(0); setOpen(true);
     sceneRef.current.open(i);
+    kickRef.current();
   };
-  const close = () => sceneRef.current?.close();
+  const close = () => { sceneRef.current?.close(); kickRef.current(); };
 
   useEffect(() => {
     const stage = stageRef.current, canvas = canvasRef.current;
     if (!stage || !canvas) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let scene: GalleryScene | null = null, raf = 0, last = performance.now(), visible = true, disposed = false;
+    let scene: GalleryScene | null = null, raf = 0, last = performance.now(), visible = true, disposed = false, running = false, lastPick = 0;
     // Row motion in screen pixels.
     let offset = 0, target = 0, vel = 0, dragging = false, moved = 0, lastX = 0, lastT = 0, pid = -1, wheelActive = false;
     let prevPhase: Phase = "row";
 
     const loop = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 1 / 20);
+      const dt = Math.min((now - last) / 1000, 1 / 8); // slow devices skip frames but keep the timing
       last = now;
       if (!scene) return;
       if (!dragging && phaseRef.current === "row") {
@@ -82,19 +84,28 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
         if (f.phase === "row") { setOpen(false); stage.focus({ preventScroll: true }); }
         prevPhase = f.phase;
       }
-      if (visible) raf = requestAnimationFrame(loop);
+      // Keep the loop alive only while something moves; it is restarted by input (kick).
+      const moving = dragging || wheelActive || Math.abs(vel) > 1;
+      if (visible && !document.hidden && (f.busy || moving)) raf = requestAnimationFrame(loop);
+      else running = false;
     };
+    const kick = () => {
+      if (running || !scene || !visible) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    };
+    kickRef.current = kick;
 
     const start = async () => {
       try {
         const { createGalleryScene } = await import("./scene");
         if (disposed) return;
-        scene = createGalleryScene(canvas, products.map((x) => x.model), { mobile: window.innerWidth < 760, reducedMotion: reduced });
+        scene = createGalleryScene(canvas, products.map((x) => ({ key: x.model, fill: x.colors[0]?.hex ?? "#f3ece1" })), { mobile: window.innerWidth < 760, reducedMotion: reduced });
         sceneRef.current = scene;
         scene.resize(canvas.clientWidth, canvas.clientHeight);
         setMode("ready");
-        last = performance.now();
-        raf = requestAnimationFrame(loop);
+        kick();
       } catch {
         setMode("fallback"); // WebGL unavailable
       }
@@ -107,16 +118,19 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
       lastX = e.clientX; lastT = performance.now();
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = "grabbing";
+      kick();
     };
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      if (e.pointerType === "mouse") scene?.setPointer(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+      if (e.pointerType === "mouse") { scene?.setPointer(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (phaseRef.current !== "row") kick(); }
       if (dragging && e.pointerId === pid) {
         const now = performance.now(), dx = e.clientX - lastX, dtm = Math.max(now - lastT, 1) / 1000;
         offset += dx; moved += Math.abs(dx);
         vel = vel * 0.6 + (dx / dtm) * 0.4;
         lastX = e.clientX; lastT = now;
-      } else if (scene && phaseRef.current === "row" && e.pointerType === "mouse") {
+        kick();
+      } else if (scene && phaseRef.current === "row" && e.pointerType === "mouse" && performance.now() - lastPick > 90) {
+        lastPick = performance.now();
         canvas.style.cursor = scene.pick(e.clientX, e.clientY) >= 0 ? "pointer" : "grab";
       }
     };
@@ -126,6 +140,7 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
       canvas.style.cursor = "grab";
       if (performance.now() - lastT > 80) vel = 0;
       if (moved < 6 && scene) { const i = scene.pick(e.clientX, e.clientY); if (i >= 0) { vel = 0; openAt(i); } }
+      kick();
     };
     const onCancel = () => { dragging = false; vel = 0; };
     const onWheel = (e: WheelEvent) => {
@@ -136,6 +151,7 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
       if (!wheelActive) target = offset;
       target -= dx * (e.deltaMode === 1 ? 32 : 1);
       wheelActive = true; vel = 0;
+      kick();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { close(); return; }
@@ -144,13 +160,14 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
       if (e.key === "ArrowLeft") { e.preventDefault(); if (!wheelActive) target = offset; target += step; wheelActive = true; }
       if (e.key === "ArrowRight") { e.preventDefault(); if (!wheelActive) target = offset; target -= step; wheelActive = true; }
       if (e.key === "Enter" && e.target === stage) { e.preventDefault(); openAt(scene.centreIndex()); }
+      kick();
     };
-    const onLeave = () => scene?.setPointer(0, 0);
-    const ro = new ResizeObserver(() => scene?.resize(canvas.clientWidth, canvas.clientHeight));
+    const onLeave = () => { scene?.setPointer(0, 0); kick(); };
+    const ro = new ResizeObserver(() => { scene?.resize(canvas.clientWidth, canvas.clientHeight); kick(); });
     ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && scene) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); }
+      if (visible) kick();
     });
     io.observe(stage);
 
@@ -161,7 +178,9 @@ export function GlowGallery({ products }: { products: GlowProduct[] }) {
     canvas.addEventListener("wheel", onWheel, { passive: false });
     stage.addEventListener("keydown", onKey);
     document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("visibilitychange", kick);
     return () => {
+      document.removeEventListener("visibilitychange", kick);
       disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();

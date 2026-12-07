@@ -5,13 +5,14 @@ import { formatBDT } from "@/lib/format";
 import { useShop } from "@/store/shop";
 import { useMounted } from "@/lib/useMounted";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconHeart } from "@/components/icons";
 import { Swatches } from "./ProductCard";
 
 const VIEWS = [
-  { label: "Front", inset: "16% 10% 18%", thumb: "14%", tf: "none", room: false, texture: false },
-  { label: "Detail", inset: "0 -30% -10% -30%", thumb: "-20% -40% -30%", tf: "translateY(-14%)", room: false, texture: false },
-  { label: "In the room", inset: "34% 18% 12%", thumb: "30% 14% 10%", tf: "none", room: true, texture: false },
+  { label: "Front", inset: "3% 1% 5%", thumb: "4%", tf: "none", room: false, texture: false },
+  { label: "Detail", inset: "-20% -45% -30% -45%", thumb: "-30% -50% -40%", tf: "none", room: false, texture: false },
+  { label: "In the room", inset: "26% 8% 6%", thumb: "26% 8% 6%", tf: "none", room: true, texture: false },
   { label: "Material", inset: "0", thumb: "0", tf: "none", room: false, texture: true },
 ];
 
@@ -45,7 +46,7 @@ export function ProductDetail({ p }: { p: Product }) {
         <div role="group" aria-label="Product views" className="nx-thumbs">
           {VIEWS.map((x, i) => (
             <button key={x.label} className="nx-thumb" aria-label={`Show ${x.label.toLowerCase()} view`} aria-pressed={i === view} onClick={() => setView(i)} style={{ background: x.room || x.texture ? "#E9DFD0" : p.bg }}>
-              {x.texture ? <span style={{ position: "absolute", inset: 0, background: color.hex }} /> : <span style={{ position: "absolute", inset: x.thumb, display: "block" }}><ProductArt kind={p.kind} fill={color.hex} /></span>}
+              {x.texture ? <span style={{ position: "absolute", inset: 0, background: color.hex }} /> : <span style={{ position: "absolute", inset: x.thumb, display: "block" }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="96px" /></span>}
             </button>
           ))}
         </div>
@@ -57,7 +58,7 @@ export function ProductDetail({ p }: { p: Product }) {
           {v.texture ? (
             <div key={`t-${ci}`} className="nx-fade" style={{ position: "absolute", inset: 0, background: color.hex, backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px)" }} />
           ) : (
-            <div key={view} className="nx-art nx-fade" style={{ position: "absolute", inset: v.inset, transform: v.tf }}><ProductArt kind={p.kind} fill={color.hex} /></div>
+            <div key={view} className="nx-art nx-fade" style={{ position: "absolute", inset: v.inset, transform: v.tf }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="(max-width: 1080px) 100vw, 55vw" priority /></div>
           )}
           {p.badge && <span style={{ position: "absolute", left: 18, top: 18, padding: "7px 12px", borderRadius: 99, background: "#F8F5EF", fontSize: 10.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase" }}>{p.badge}</span>}
           <span style={{ position: "absolute", right: 18, bottom: 18, padding: "8px 14px", borderRadius: 99, background: "rgba(248,245,239,.9)", fontSize: 12 }}>{v.label} · {view + 1} / {VIEWS.length}</span>

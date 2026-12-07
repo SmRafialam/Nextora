@@ -5,6 +5,7 @@ import { formatBDT } from "@/lib/format";
 import { useMounted } from "@/lib/useMounted";
 import { useShop } from "@/store/shop";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconClose, IconHeart } from "@/components/icons";
 
 export function WishlistView() {
@@ -61,7 +62,7 @@ export function WishlistView() {
             {saved.map((p) => (
               <article key={p.id} className="nx-card nx-pop" style={{ display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}>
                 <div className="nx-zoom" style={{ aspectRatio: "4 / 5", borderRadius: 4, background: p.bg }}>
-                  <Link href={`/product/${p.slug}`} aria-label={p.name} style={{ position: "absolute", inset: 0 }}><span className="nx-art" style={{ position: "absolute", inset: "16% 12% 20%", display: "block" }}><ProductArt kind={p.kind} fill={p.colors[0].hex} /></span></Link>
+                  <Link href={`/product/${p.slug}`} aria-label={p.name} style={{ position: "absolute", inset: 0 }}><span className="nx-art" style={{ position: "absolute", inset: "16% 12% 20%", display: "block" }}><ProductArt kind={p.kind} fill={p.colors[0].hex} img={productImg(p.id)} /></span></Link>
                   <button className="nx-icon" aria-label={`Remove ${p.name} from wishlist`} onClick={() => { drop(p.id); say("Removed from wishlist"); }} style={{ position: "absolute", right: 8, top: 8, background: "rgba(248,245,239,.9)" }}><IconClose size={18} /></button>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
@@ -82,7 +83,7 @@ export function WishlistView() {
             {suggest.map((r) => (
               <div key={r.id} className="nx-card nx-reveal" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div className="nx-zoom" style={{ aspectRatio: "1 / 1", borderRadius: 4, background: r.bg }}>
-                  <Link href={`/product/${r.slug}`} aria-label={r.name} style={{ position: "absolute", inset: 0 }}><span className="nx-art" style={{ position: "absolute", inset: "16%", display: "block" }}><ProductArt kind={r.kind} fill={r.colors[0].hex} /></span></Link>
+                  <Link href={`/product/${r.slug}`} aria-label={r.name} style={{ position: "absolute", inset: 0 }}><span className="nx-art" style={{ position: "absolute", inset: "16%", display: "block" }}><ProductArt kind={r.kind} fill={r.colors[0].hex} img={productImg(r.id)} /></span></Link>
                   <button className="nx-icon nx-heart" aria-label={`Save ${r.name} to wishlist`} aria-pressed={false} onClick={() => { toggleWish(r.id); say("Saved to wishlist"); }} style={{ position: "absolute", right: 8, top: 8 }}><IconHeart /></button>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}><span className="nx-f" style={{ fontSize: 18 }}>{r.name}</span><span style={{ fontSize: 14, fontWeight: 600, whiteSpace: "nowrap" }}>{formatBDT(r.price)}</span></div>

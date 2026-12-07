@@ -6,6 +6,7 @@ import { useShop } from "@/store/shop";
 import { useMounted } from "@/lib/useMounted";
 import { useCatalog } from "@/components/CatalogProvider";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconBag, IconClose, IconHeart, IconMenu, IconSearch, IconUser } from "@/components/icons";
 
 const NAV = [
@@ -90,7 +91,7 @@ export function Header() {
             <MegaCol title="By category" links={[["Furniture", "/shop/furniture"], ["Lighting", "/shop/lighting"], ["Home Décor", "/shop/home-decor"], ["Storage", "/shop/storage"]]} serif />
             <MegaCol title="Edits" links={[["Shop all products", "/shop"], ["New Arrivals", "/shop?sort=new"], ["Best Sellers", "/shop?sort=bestsellers"], ["Under ৳ 10,000", "/shop?price=u10"], ["Shop the Room", "/#room"]]} />
             <Link className="nx-zoom" href="/shop/living-room" style={{ borderRadius: 4, background: "#E9DFD0", minHeight: 220, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 22 }}>
-              <div className="nx-art" style={{ position: "absolute", inset: "8% 18% 30% 18%" }}><ProductArt kind="sofa" fill="#8E9A89" /></div>
+              <div className="nx-art" style={{ position: "absolute", inset: "8% 18% 30% 18%" }}><ProductArt kind="sofa" fill="#8E9A89" img={productImg("halden")} sizes="25vw" /></div>
               <span style={{ position: "relative", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: "#5E6A5B" }}>The linen edit</span>
               <span className="nx-f" style={{ position: "relative", fontSize: 22, fontStyle: "italic" }}>Soft, slow, lived-in</span>
             </Link>

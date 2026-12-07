@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCategories } from "@/server/catalog";
 import { ProductArt } from "@/components/ProductArt";
+import { CATEGORY_IMG, productImg } from "@/lib/catalog";
 import { IconArrowUpRight } from "@/components/icons";
 
 export async function CategoryGrid() {
@@ -17,7 +18,7 @@ export async function CategoryGrid() {
       <div className="nx-cats">
         {CATEGORIES.map((c) => (
           <Link key={c.slug} href={`/shop/${c.slug}`} className={`nx-cat nx-zoom nx-reveal ${c.span ?? ""}`} style={{ borderRadius: 4, background: c.bg, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 24 }}>
-            <div className="nx-art" style={{ position: "absolute", inset: c.inset }}><ProductArt kind={c.kind} fill={c.fill} /></div>
+            <div className="nx-art" style={{ position: "absolute", inset: c.inset }}><ProductArt kind={c.kind} fill={c.fill} img={CATEGORY_IMG[c.slug] ? productImg(CATEGORY_IMG[c.slug]) : undefined} sizes="(max-width: 760px) 50vw, 25vw" /></div>
             <div className="nx-cat-label" style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <span className="nx-f" style={{ fontSize: c.size, lineHeight: 1, letterSpacing: "-.01em" }}>{c.name}</span>

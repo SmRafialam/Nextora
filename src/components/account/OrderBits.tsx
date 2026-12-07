@@ -4,13 +4,13 @@ import { useShop } from "@/store/shop";
 import { ProductArt } from "@/components/ProductArt";
 import type { ArtKind } from "@/lib/catalog";
 
-export type Thumb = { key: string; name: string; kind: ArtKind; bg: string; hex: string };
+export type Thumb = { key: string; name: string; kind: ArtKind; bg: string; hex: string; img?: string };
 
 export function Thumbs({ items, w = 64, h = 72 }: { items: Thumb[]; w?: number; h?: number }) {
   return (
     <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
       {items.map((t) => (
-        <span key={t.key} title={t.name} style={{ width: w, height: h, borderRadius: 4, background: t.bg, padding: 8, display: "block" }}><ProductArt kind={t.kind} fill={t.hex} /></span>
+        <span key={t.key} title={t.name} style={{ width: w, height: h, borderRadius: 4, background: t.bg, padding: 8, display: "block" }}><ProductArt kind={t.kind} fill={t.hex} img={t.img} sizes="80px" /></span>
       ))}
     </div>
   );

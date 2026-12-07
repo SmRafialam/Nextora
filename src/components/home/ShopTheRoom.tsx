@@ -4,6 +4,7 @@ import { useCatalog } from "@/components/CatalogProvider";
 import { formatBDT } from "@/lib/format";
 import { useShop } from "@/store/shop";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconArrowRight } from "@/components/icons";
 
 type Box = React.CSSProperties;
@@ -66,7 +67,7 @@ export function ShopTheRoom() {
           })}
           {spot && sp && (
             <div key={spot.id} className="nx-pop nx-spotcard" style={{ position: "absolute", left: `${spot.x}%`, top: `${spot.y}%`, transform: `translate(${spot.tx}, -50%)`, width: 300, background: "#F8F5EF", color: "#222321", borderRadius: 6, padding: 14, display: "flex", gap: 14, alignItems: "center", boxShadow: "0 30px 60px rgba(0,0,0,.3)" }}>
-              <div style={{ width: 84, height: 84, flex: "none", borderRadius: 4, background: sp.bg, padding: 8 }}><ProductArt kind={sp.kind} fill={sp.colors[0].hex} /></div>
+              <div style={{ width: 84, height: 84, flex: "none", borderRadius: 4, background: sp.bg, padding: 8 }}><ProductArt kind={sp.kind} fill={sp.colors[0].hex} img={productImg(sp.id)} sizes="160px" /></div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, flex: 1 }}>
                 <span className="nx-f" style={{ fontSize: 18, lineHeight: 1.15 }}>{sp.name}</span>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{formatBDT(sp.price)}</span>

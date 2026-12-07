@@ -1,7 +1,18 @@
+import Image from "next/image";
 import type { ArtKind } from "@/lib/catalog";
 
-/** Line-drawn product study used in place of photography (from the approved design). */
-export function ProductArt({ kind, fill }: { kind: ArtKind; fill: string }) {
+/**
+ * Product picture. With `img` it shows the rendered product image (public/renders, made by
+ * scripts/render-products.mjs from the 3D models); otherwise the line-drawn study from the design.
+ */
+export function ProductArt({ kind, fill, img, sizes, priority }: { kind: ArtKind; fill: string; img?: string; sizes?: string; priority?: boolean }) {
+  if (img) {
+    return (
+      <span style={{ position: "relative", display: "block", width: "100%", height: "100%" }}>
+        <Image src={img} alt="" fill sizes={sizes ?? "(max-width: 760px) 60vw, 28vw"} priority={priority} style={{ objectFit: "contain" }} />
+      </span>
+    );
+  }
   const shadow = (cx: number, cy: number, rx: number) => <ellipse cx={cx} cy={cy} rx={rx} ry={5} fill="#222321" stroke="none" opacity={0.08} />;
   return (
     <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true" style={{ display: "block", overflow: "visible" }}>

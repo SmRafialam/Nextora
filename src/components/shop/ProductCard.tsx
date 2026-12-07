@@ -6,6 +6,7 @@ import { formatBDT } from "@/lib/format";
 import { useShop } from "@/store/shop";
 import { useMounted } from "@/lib/useMounted";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconHeart, IconPlus } from "@/components/icons";
 
 export function Swatches({ colors, active, onPick, size = "sm" }: { colors: Product["colors"]; active: number; onPick: (i: number) => void; size?: "sm" | "lg" }) {
@@ -43,7 +44,7 @@ export function ProductCard({ p, reveal = true }: { p: Product; reveal?: boolean
       <div className="nx-zoom" style={{ aspectRatio: "4 / 5", borderRadius: 4, background: p.bg }}>
         <div className="nx-alt" style={{ position: "absolute", inset: 0, background: p.bgAlt }} />
         <Link href={`/product/${p.slug}`} aria-label={p.name} style={{ position: "absolute", inset: 0 }}>
-          <div className="nx-art" style={{ position: "absolute", inset: "14% 10% 18%" }}><ProductArt kind={p.kind} fill={color.hex} /></div>
+          <div className="nx-art" style={{ position: "absolute", inset: "4% 2% 6%" }}><ProductArt kind={p.kind} fill={color.hex} img={productImg(p.id, ci)} sizes="(max-width: 760px) 50vw, 25vw" /></div>
         </Link>
         {p.badge && <span style={{ position: "absolute", left: 14, top: 14, padding: "6px 10px", borderRadius: 99, background: p.badge === "Sale" ? "#9A5B40" : "#F8F5EF", color: p.badge === "Sale" ? "#fff" : "#222321", fontSize: 10.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase" }}>{p.badge}</span>}
         <HeartButton p={p} />
@@ -77,7 +78,7 @@ export function ArrivalCard({ p }: { p: Product }) {
     <article className="nx-slide nx-card" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div className="nx-zoom" style={{ aspectRatio: "1 / 1", borderRadius: 4, background: p.bg }}>
         <Link href={`/product/${p.slug}`} aria-label={p.name} style={{ position: "absolute", inset: 0 }}>
-          <div className="nx-art" style={{ position: "absolute", inset: "14%" }}><ProductArt kind={p.kind} fill={p.colors[0].hex} /></div>
+          <div className="nx-art" style={{ position: "absolute", inset: "4%" }}><ProductArt kind={p.kind} fill={p.colors[0].hex} img={productImg(p.id)} sizes="(max-width: 760px) 80vw, 25vw" /></div>
         </Link>
         <span style={{ position: "absolute", left: 14, top: 14, padding: "6px 10px", borderRadius: 99, background: "#F8F5EF", fontSize: 10.5, fontWeight: 600, letterSpacing: ".12em", textTransform: "uppercase" }}>New</span>
         <HeartButton p={p} />

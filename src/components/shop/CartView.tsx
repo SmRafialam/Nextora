@@ -7,6 +7,7 @@ import { useMounted } from "@/lib/useMounted";
 import { useShop } from "@/store/shop";
 import { useCatalog } from "@/components/CatalogProvider";
 import { ProductArt } from "@/components/ProductArt";
+import { productImg } from "@/lib/catalog";
 import { IconArrowRight } from "@/components/icons";
 import { TrustList } from "./TrustList";
 
@@ -61,7 +62,7 @@ export function CartView() {
               const href = `/product/${l.p.slug}`;
               return (
                 <div key={`${l.id}-${l.c}`} className="nx-line nx-pop">
-                  <Link href={href} aria-label={l.p.name} style={{ display: "block", aspectRatio: "4 / 5", borderRadius: 4, background: l.p.bg, padding: 14 }}><ProductArt kind={l.p.kind} fill={l.color.hex} /></Link>
+                  <Link href={href} aria-label={l.p.name} style={{ display: "block", aspectRatio: "4 / 5", borderRadius: 4, background: l.p.bg, padding: 14 }}><ProductArt kind={l.p.kind} fill={l.color.hex} img={productImg(l.id, l.c)} sizes="120px" /></Link>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
                     <Link className="nx-f" href={href} style={{ fontSize: 22, lineHeight: 1.15 }}>{l.p.name}</Link>
                     <span style={{ fontSize: 13, color: "#5C5D59" }}>{l.p.meta} · {l.color.name}</span>

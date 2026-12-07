@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { PRICE_BANDS, TONES, type ArtKind, type Category, type Collection, type ListingQuery, type Product } from "@/lib/catalog";
@@ -26,38 +27,43 @@ function toProduct(r: Row): Product {
 
 const active = { isActive: true } satisfies Prisma.ProductWhereInput;
 
-/** Every active product, in catalogue order. Cached per request. */
-export const getAllProducts = cache(async (): Promise<Product[]> => {
+/** Catalogue reads are cached across requests for 5 minutes (revalidateTag("catalog") to refresh sooner). */
+const CACHE = { revalidate: 300, tags: ["catalog"] };
+
+export const getAllProducts = cache(unstable_cache(async (): Promise<Product[]> => {
   const rows = await db.product.findMany({ where: active, include: withVariants, orderBy: { position: "asc" } });
   return rows.map(toProduct);
-});
+}, ["allProducts"], CACHE));
 
 export const getProductBySlug = cache(async (slug: string) => {
   const r = await db.product.findFirst({ where: { slug, ...active }, include: withVariants });
   return r ? toProduct(r) : undefined;
 });
 
-export const getCategories = cache(async (): Promise<Category[]> => {
+export const getCategories = cache(unstable_cache(async (): Promise<Category[]> => {
   const rows = await db.category.findMany({ orderBy: { position: "asc" } });
   return rows.map((c) => ({
     slug: c.slug, name: c.name, sub: c.sub, kind: c.artKind as ArtKind, fill: c.artFill, bg: c.bg,
     span: (c.span ?? undefined) as Category["span"], inset: c.artInset, size: c.labelSize,
     headline: [c.headline, c.headlineEm], intro: c.intro,
   }));
-});
+}, ["categories"], CACHE));
 export const getCategory = async (slug: string) => (await getCategories()).find((c) => c.slug === slug);
 
-export const getCollections = cache(async (): Promise<Collection[]> => {
+export const getCollections = cache(unstable_cache(async (): Promise<Collection[]> => {
   const rows = await db.collection.findMany({ orderBy: { position: "asc" }, include: { products: { orderBy: { position: "asc" } } } });
   return rows.map((c) => ({ slug: c.slug, title: [c.title, c.titleEm], intro: c.intro, kind: c.artKind as ArtKind, fill: c.artFill, bg: c.bg, ids: c.products.map((p) => p.productId) }));
-});
+}, ["collections"], CACHE));
 export const getCollection = async (slug: string) => (await getCollections()).find((c) => c.slug === slug);
 
 export const featuredProducts = async () => (await getAllProducts()).slice(0, 4);
 export const newArrivals = async () => (await getAllProducts()).slice(4, 11);
 
 /** Filtered, sorted listing. Filters run in PostgreSQL; sorting by display price is done on the result. */
-export async function queryProducts(f: ListingQuery): Promise<Product[]> {
+export const queryProducts = (f: ListingQuery) => queryCached(JSON.stringify(f));
+const queryCached = unstable_cache(async (key: string) => runQuery(JSON.parse(key) as ListingQuery), ["queryProducts"], CACHE);
+
+async function runQuery(f: ListingQuery): Promise<Product[]> {
   const band = PRICE_BANDS.find((b) => b.key === f.price);
   const toneNames = TONES.filter((t) => f.tone?.includes(t.key)).flatMap((t) => t.names);
   const q = f.q?.trim();
